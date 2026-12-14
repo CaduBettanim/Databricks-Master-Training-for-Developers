@@ -1,6 +1,6 @@
 # ADR-0004: Fonte única para a versão principal e a versão do cliente
 
-Status: aceito (2026-10-15)
+Status: substituído (2026-12-14). A versão do cliente e as analogias saíram no Master Training for Developers: há uma versão só.
 
 ## Contexto
 A versão principal não tem analogias com Kafka/K8s/Helm. Uma versão paralela, para um cliente específico, tem.

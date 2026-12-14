@@ -1,18 +1,17 @@
-# Configuração comum ao site principal (mkdocs.yml) e à versão do cliente
-# (mkdocs-cliente.yml), que a herdam via INHERIT. O nav fica em cada um: o
-# INHERIT do Zensical concatena listas em vez de substituí-las.
-site_name: Engenharia de Dados e IA no Databricks
-site_description: Workshop hands-on de 1 dia, do evento de autorização ao app, com bundle, pipeline, Lakebase, agente e app
+# Configuração do site, herdada pelo mkdocs.yml via INHERIT (o nav fica lá: o
+# INHERIT do Zensical concatena listas em vez de substituí-las).
+site_name: Databricks Master Training for Developers
+site_description: Treinamento avançado e hands-on de Databricks - Data Engineering, BI, Data Governance, Machine Learning e Generative AI
 
 # URL pública do site (GitHub Pages, publicado pelo .github/workflows/docs.yml).
-site_url: https://cwrneiro.github.io/Databricks-Master-Training-Advanced/
+site_url: https://cadubettanim.github.io/Databricks-Master-Training-for-Developers/
 
-repo_url: https://github.com/cwrneiro/Databricks-Master-Training-Advanced
+repo_url: https://github.com/CaduBettanim/Databricks-Master-Training-for-Developers
 edit_uri: edit/main/
 
 # Link no rodapé para o setup da turma (líder). Caminho absoluto a partir da
 # raiz do site publicado.
-copyright: '<a href="/Databricks-Master-Training-Advanced/00%20-%20Setup%20and%20teardown/">00 - Setup and teardown</a>'
+copyright: '<a href="/Databricks-Master-Training-for-Developers/00%20-%20Setup%20and%20teardown/">00 - Setup and teardown</a>'
 
 # O repositório inteiro é a fonte da documentação (READMEs ficam intocados).
 # Construído com o Zensical, que lê os mkdocs*.yml. Ele exige o site_dir
@@ -20,25 +19,17 @@ copyright: '<a href="/Databricks-Master-Training-Advanced/00%20-%20Setup%20and%2
 docs_dir: .
 site_dir: site
 
-# Fora do site: material interno do desenvolvimento, o node_modules do app e
-# os arquivos do template do agente (são para o agentbricks, não para o aluno).
-# As analogias.md são só da versão do cliente (mkdocs-cliente.yml, ADR-0004).
+# Fora do site: material interno do desenvolvimento.
 # O resto (.py, .yml, .sql) fica: são os arquivos companheiros dos READMEs.
 exclude_docs: |
   requirements-docs.txt
   mkdocs.yml
   mkdocs-base.yml
-  mkdocs-cliente.yml
-  analogias.md
   CLAUDE.md
   CONTEXT.md
   /docs/
-  node_modules/
-  dist/
   __pycache__/
   /site/
-  /01 - Pipeline e bundle/src/app/*.md
-  /03 - Agente/agente/*.md
 
 # classic: o visual do Material for MkDocs (header lava red com o logo
 # branco). O padrão do Zensical (modern) tem header neutro.
@@ -94,7 +85,6 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 # Páginas fora do menu lateral. "00 - Setup and teardown" é do líder: fica acessível
-# pelo rodapé e pela home. As perguntas do agente são de apoio dos módulos 3 e 4.
+# pelo rodapé e pela home.
 not_in_nav: |
   00 - Setup and teardown/README.md
-  03 - Agente/perguntas.md

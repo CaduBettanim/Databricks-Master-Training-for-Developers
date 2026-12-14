@@ -13,7 +13,7 @@ Notebooks do **líder** (o admin do workspace do cliente). Os alunos não rodam 
 
 ## Antes de começar
 
-Clone o repo como **Git folder** (**Workspace → Create → Git folder**, URL `https://github.com/cwrneiro/Databricks-Master-Training-Advanced` ou a do fork da turma). Os notebooks precisam rodar de dentro dela: o setup copia os PDFs de `data/docs/` e cria o job do gerador apontando para `notebooks/00_gerador_eventos`, que importa `data/src/generator.py`.
+Clone o repo como **Git folder** (**Workspace → Create → Git folder**, URL `https://github.com/CaduBettanim/Databricks-Master-Training-for-Developers` ou a do fork da turma). Os notebooks precisam rodar de dentro dela: o setup copia os PDFs de `data/docs/` e cria o job do gerador apontando para `notebooks/00_gerador_eventos`, que importa `data/src/generator.py`.
 
 ## O que o setup faz
 > É idempotente: pode rodar quantas vezes precisar.
