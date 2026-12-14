@@ -1,7 +1,7 @@
 # Configuração do site, herdada pelo mkdocs.yml via INHERIT (o nav fica lá: o
 # INHERIT do Zensical concatena listas em vez de substituí-las).
 site_name: Databricks Master Training for Developers
-site_description: Treinamento avançado e hands-on de Databricks - Data Engineering, BI, Data Governance, Machine Learning e Generative AI
+site_description: Treinamento avançado e hands-on de Databricks - Data Engineering, BI, Data Governance, Machine Learning, Generative AI e Apps e Lakebase
 
 # URL pública do site (GitHub Pages, publicado pelo .github/workflows/docs.yml).
 site_url: https://cadubettanim.github.io/Databricks-Master-Training-for-Developers/

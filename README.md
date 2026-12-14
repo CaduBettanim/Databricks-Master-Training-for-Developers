@@ -4,7 +4,7 @@ Treinamento avançado e hands-on de Databricks, com instrutor, sobre a Vida+ Sa�
 
 Antes de uma ressonância, uma cirurgia ou uma internação, o prestador (hospital, clínica, médico) pede uma **autorização prévia**, a "guia". O atendente da operadora passa o dia respondendo a mesma pergunta, por telefone: *"qual o status da guia AUT-00058?"*. E, entre uma ligação e outra, as dúvidas de regra: *"qual o prazo para autorizar uma ressonância?"*.
 
-Ao longo do treinamento, vamos construir os dados que respondem a essas perguntas e, sobre eles, BI, governança, modelos de ML e IA generativa.
+Ao longo do treinamento, vamos construir os dados que respondem a essas perguntas e, sobre eles, BI, governança, modelos de ML, IA generativa e o app do atendente.
 
 ## Trilhas
 
@@ -16,6 +16,7 @@ Ao longo do treinamento, vamos construir os dados que respondem a essas pergunta
 | **[03 - Data Governance](03%20-%20Data%20Governance/README.md)** | 🚧 Em construção. |
 | **[04 - Machine Learning](04%20-%20Machine%20Learning/README.md)** | 🚧 Em construção. |
 | **[05 - Generative AI](05%20-%20Generative%20AI/README.md)** | 🚧 Em construção. |
+| **[06 - Apps e Lakebase](06%20-%20Apps%20e%20Lakebase/README.md)** | 🚧 Em construção. |
 
 ## Arquitetura
 
@@ -31,12 +32,14 @@ flowchart LR
         GOV["03 - Governança"]
         ML["04 - ML"]
         GENAI["05 - GenAI"]
+        APP["06 - Apps e Lakebase"]
     end
     RAW --> PIPE
     PIPE --> BI
     PIPE --> GOV
     PIPE --> ML
     PIPE --> GENAI
+    PIPE --> APP
     RAW --> GENAI
 ```
 
