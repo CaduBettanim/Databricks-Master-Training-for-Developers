@@ -65,10 +65,11 @@ flowchart LR
 
 O atendente só quer o **status atual**, o último evento de cada guia. Parece simples, mas os eventos chegam como num sistema real:
 
-- **um lote a cada 10 min**, o dia inteiro (~5.400 eventos, ~2.000 guias). As respostas mudam ao longo do dia;
+- **um backlog histórico** (`lote_000`, ~40% dos eventos) na abertura e depois **um lote a cada 10 min**, o dia inteiro (~5.400 eventos, ~2.000 guias). As respostas mudam ao longo do dia;
 - **com duplicatas**: o mesmo evento chega duas vezes;
 - **fora de ordem**: um evento atrasado chega depois de outro mais novo da mesma guia;
-- **com alguns inválidos**: sem `autorizacao_id`, ou com um status que não existe.
+- **com defeitos**: sem `autorizacao_id`, com um status que não existe, com o ano errado no `event_ts`, com o `event_ts` em outro formato, ou "reabrindo" uma guia já aprovada ou negada;
+- **com schema drift**: a partir de certa data, parte das guias traz um campo novo, `canal`.
 
 Os lotes caem em `/Volumes/academydb/shared/raw/autorizacao_eventos/`. Ao lado, em `raw/docs/`, ficam os 9 PDFs da operadora (rol de cobertura, regras de autorização, prazos...).
 

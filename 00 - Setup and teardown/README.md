@@ -44,7 +44,7 @@ Não cria schemas de aluno (o bundle de cada aluno cria o dele) nem cluster.
 
 Abra o job `edia_gerador_eventos` e:
 
-1. **Run now**: o lote 1 chega na hora.
+1. **Run now**: o `lote_000` (backlog histórico, ~40% dos eventos, com todos os tipos de defeito que os exercícios da trilha 01 usam) chega na hora.
 2. **Resume** no schedule: um lote a cada 10 min, 42 lotes (~7 h). Depois do último, o job se pausa sozinho.
 
 Se o dia encurtar, os últimos lotes não chegam, sem quebrar nada.

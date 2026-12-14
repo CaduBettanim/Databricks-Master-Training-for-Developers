@@ -282,7 +282,7 @@ for _sql in GRANTS:
 # --- 3d. Job do gerador (criado PAUSADO: o líder liga na abertura) -----------
 JOB_SETTINGS = {
     "name": JOB_GERADOR,
-    "description": "Gerador do workshop Vida+ Saúde: um lote de eventos a cada 10 min, 42 lotes. Pausa sozinho no fim.",
+    "description": "Gerador do treinamento Vida+ Saúde: lote 0 (backlog) no primeiro run e depois um lote a cada 10 min, 42 lotes. Pausa sozinho no fim.",
     "max_concurrent_runs": 1,
     "schedule": {"quartz_cron_expression": "0 0/10 * * * ?", "timezone_id": "America/Sao_Paulo",
                  "pause_status": "PAUSED"},
@@ -577,6 +577,6 @@ print(f"ℹ️  Genie: a doc não publica limite de perguntas por minuto. O work
 if APPS_EXISTENTES is not None:
     print(f"ℹ️  Apps: {APPS_EXISTENTES} já existem + {2 * len(ALUNOS)} da turma. Se o limite do cliente foi aumentado, "
           f"o ❌ de apps pode ser ignorado.")
-print(f"ℹ️  Na abertura: abra o job '{JOB_GERADOR}' (id {JOB_ID}), clique em **Run now** (lote 1 na hora) e "
+print(f"ℹ️  Na abertura: abra o job '{JOB_GERADOR}' (id {JOB_ID}), clique em **Run now** (o lote 0, backlog histórico, chega na hora) e "
       f"**Resume** no schedule. Ele se pausa sozinho depois do 42º lote.")
 display(pd.DataFrame(report, columns=["Item", "Status", "Detalhe"]))
