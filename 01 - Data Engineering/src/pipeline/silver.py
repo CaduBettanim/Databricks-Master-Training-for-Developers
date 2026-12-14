@@ -27,7 +27,7 @@ def silver_autorizacao_eventos():
 
 
 # TODO (passo 10): esta tabela deveria ter uma linha por autorização, com o status atual.
-# Em append, ela recebe uma linha por evento, duplicatas incluídas, e a task validar falha.
+# Em append, ela recebe uma linha por evento, duplicatas incluídas, e o notebook src/validar.py falha.
 # Troque o bloco abaixo por AUTO CDC (SCD1). A solução está no passo 10 do guia do módulo.
 @dp.table(
     comment="Status atual de cada autorização.",

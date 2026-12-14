@@ -2,13 +2,16 @@
 # MAGIC %md
 # MAGIC # Validar
 # MAGIC
-# MAGIC Segunda task do job, depois do pipeline. Confere a `silver_autorizacao_status` contra a bronze. Se algum `assert` falhar, a task fica vermelha e a mensagem diz o que corrigir.
+# MAGIC Notebook solto, você roda à mão depois do pipeline (não faz parte do job). Confere a `silver_autorizacao_status` contra a bronze. Se algum `assert` falhar, a mensagem diz o que corrigir.
+# MAGIC
+# MAGIC Preencha o widget `schema` com o seu schema (`dev_<usuario>_<aluno>` em `dev`) e clique em **Run all**.
 
 # COMMAND ----------
 
 dbutils.widgets.text("catalog", "academydb")
 dbutils.widgets.text("schema", "")
 
+assert dbutils.widgets.get("schema"), "Preencha o widget schema com o seu schema (ex.: dev_<usuario>_<aluno>)."
 schema = f"{dbutils.widgets.get('catalog')}.{dbutils.widgets.get('schema')}"
 DOMINIO = "('solicitada', 'em_analise', 'aprovada', 'negada')"
 
