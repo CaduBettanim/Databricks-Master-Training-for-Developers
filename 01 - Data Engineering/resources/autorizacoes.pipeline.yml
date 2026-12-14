@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    autorizacoes:
+      name: autorizacoes_${var.aluno}
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.aluno.name}
+      serverless: true
+      # Modo de desenvolvimento do pipeline: um erro para o update na hora, sem retries.
+      development: true
+      root_path: ../src/pipeline
+      libraries:
+        - glob:
+            include: ../src/pipeline/**
+      configuration:
+        eventos_path: ${var.eventos_path}
+        catalog: ${var.catalog}
+        schema: ${resources.schemas.aluno.name}

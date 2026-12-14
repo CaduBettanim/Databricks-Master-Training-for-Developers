@@ -1,0 +1,1093 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Treinamento avançado e hands-on de Databricks - Data Engineering, BI, Data Governance, Machine Learning, Generative AI e Apps e Lakebase">
+      
+      
+      
+        <link rel="canonical" href="https://cadubettanim.github.io/Databricks-Master-Training-for-Developers/01%20-%20Data%20Engineering/1.5%20-%20Regras%20de%20neg%C3%B3cio%20e%20gold/">
+      
+      
+      
+        <link rel="prev" href="../1.4%20-%20Schema%20e%20datas/">
+      
+      
+        <link rel="next" href="../1.6%20-%20Orquestra%C3%A7%C3%A3o/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/databricks-symbol.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>1.5 - Regras de negócio e gold - Databricks Master Training for Developers</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.94dd801d.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Pular para conteúdo
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Databricks Master Training for Developers" class="md-header__button md-logo" aria-label="Databricks Master Training for Developers" data-md-component="logo">
+      
+  <img src="../../assets/databricks-lockup-white.svg" alt="Databricks Master Training for Developers">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navegação</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Databricks Master Training for Developers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.5 - Regras de negócio e gold
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Pesquisar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Pesquisar">
+  <button type="button" class="md-search__button">
+    Pesquisar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/CaduBettanim/Databricks-Master-Training-for-Developers" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Databricks Master Training for Developers" class="md-nav__button md-logo" aria-label="Databricks Master Training for Developers" data-md-component="logo">
+      
+  <img src="../../assets/databricks-lockup-white.svg" alt="Databricks Master Training for Developers">
+
+    </a>
+    Databricks Master Training for Developers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CaduBettanim/Databricks-Master-Training-for-Developers" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Início
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 - Data Engineering
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  01 - Data Engineering
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.1%20-%20Deploy%20do%20bundle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.1 - Deploy do bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.2%20-%20O%20pipeline%20e%20a%20lupa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.2 - O pipeline e a lupa
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.3%20-%20Duplicatas%20e%20qualidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.3 - Duplicatas e qualidade
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.4%20-%20Schema%20e%20datas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.4 - Schema e datas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.5 - Regras de negócio e gold
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.5 - Regras de negócio e gold
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#passo-15-exercicio-6-guia-aprovada-que-reabre" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Passo 15: Exercício 6, guia aprovada que "reabre"
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passo-16-exercicio-7-o-kpi-nao-bate-com-o-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Passo 16: Exercício 7, o KPI não bate com o status
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passo-17-o-gabarito" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Passo 17: O gabarito
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desafio-historico-de-status-scd2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Desafio: histórico de status (SCD2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.6%20-%20Orquestra%C3%A7%C3%A3o/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1.6 - Orquestração
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02%20-%20Business%20Intelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 - Business Intelligence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03%20-%20Data%20Governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 - Data Governance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04%20-%20Machine%20Learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 - Machine Learning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05%20-%20Generative%20AI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 - Generative AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06%20-%20Apps%20e%20Lakebase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 - Apps e Lakebase
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#passo-15-exercicio-6-guia-aprovada-que-reabre" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Passo 15: Exercício 6, guia aprovada que "reabre"
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passo-16-exercicio-7-o-kpi-nao-bate-com-o-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Passo 16: Exercício 7, o KPI não bate com o status
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passo-17-o-gabarito" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Passo 17: O gabarito
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desafio-historico-de-status-scd2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Desafio: histórico de status (SCD2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="15-regras-de-negocio-e-gold">1.5 - Regras de negócio e gold</h1>
+<p>Nesta parte, os dados já estão limpos e bem tipados, mas ainda não respeitam o negócio: uma guia aprovada "reabre", e o KPI da gold não bate com o status. No fim, o gabarito confere o pipeline inteiro.</p>
+<h2 id="passo-15-exercicio-6-guia-aprovada-que-reabre">Passo 15: Exercício 6, guia aprovada que "reabre"</h2>
+<blockquote>
+<p>AUTO CDC · sequence_by</p>
+</blockquote>
+<p><strong>🔎 Ver</strong></p>
+<ol>
+<li>No <code>investigar.py</code>, rode as duas células do <strong>Exercício 6</strong></li>
+</ol>
+<p>A primeira mostra guias que estão em aberto na <code>silver_autorizacao_status</code>, mas que já têm um evento <code>aprovada</code> ou <code>negada</code>. Olhe o <code>event_ts</code>: depois do status final, chegou um <code>em_analise</code> mais novo.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>❌ 5 guias aprovadas ou negadas aparecem de novo em aberto.
+</code></pre></div>
+<p>O sistema de origem às vezes reenvia um <code>em_analise</code> atrasado, com <code>event_ts</code> mais novo. Para o <code>AUTO CDC</code>, mais novo vence. Para o negócio, não: depois de <code>aprovada</code> ou <code>negada</code>, a guia não volta para análise.</p>
+<p>Nenhuma expectation resolve isso: o evento, sozinho, é válido. O problema está na <strong>ordem</strong>.</p>
+<p><strong>🛠 Corrigir</strong></p>
+<p>O <code>sequence_by</code> aceita uma struct: o <code>AUTO CDC</code> compara campo a campo, da esquerda para a direita. Com a fase da máquina de status na frente, um <code>em_analise</code> (fase 2) nunca vence um <code>aprovada</code> (fase 3), qualquer que seja o <code>event_ts</code>.</p>
+<ol start="2">
+<li>Em <code>silver.py</code>, no <code>dp.create_auto_cdc_flow(...)</code>, troque a linha <code>sequence_by="event_ts",</code> por:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    <span class="n">sequence_by</span><span class="o">=</span><span class="n">F</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        <span class="n">F</span><span class="o">.</span><span class="n">expr</span><span class="p">(</span><span class="s2">"CASE status WHEN 'solicitada' THEN 1 WHEN 'em_analise' THEN 2 ELSE 3 END"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"fase"</span><span class="p">),</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"event_ts"</span><span class="p">),</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="p">),</span>
+</code></pre></div></li>
+</ol>
+<p>Repare que, entre eventos da mesma fase (o caso das duplicatas e dos atrasados), quem decide continua sendo o <code>event_ts</code>.</p>
+<p><strong>▶️ Rodar</strong></p>
+<ol start="3">
+<li>Rode o pipeline com <strong>Run pipeline with full table refresh</strong></li>
+</ol>
+<p>O critério de ordem mudou, e o <code>AUTO CDC</code> precisa reaplicar os eventos desde o começo.</p>
+<p><strong>✅ Conferir</strong></p>
+<ol start="4">
+<li>Volte ao <code>investigar.py</code> e rode as duas células do <strong>Exercício 6</strong> de novo</li>
+</ol>
+<details>
+<summary>👉 Resultado esperado:</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>✅ Nenhuma guia volta atrás depois de aprovada ou negada.
+</code></pre></div>
+</details>
+<h2 id="passo-16-exercicio-7-o-kpi-nao-bate-com-o-status">Passo 16: Exercício 7, o KPI não bate com o status</h2>
+<blockquote>
+<p>Materialized view</p>
+</blockquote>
+<p><strong>🔎 Ver</strong></p>
+<ol>
+<li>No <code>investigar.py</code>, rode as duas células do <strong>Exercício 7</strong></li>
+</ol>
+<p>A primeira põe lado a lado os totais da <code>gold_kpi_autorizacoes</code> e da <code>silver_autorizacao_status</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>❌ A gold não bate com a silver (gold − silver): {'aprovadas': -5}.
+</code></pre></div>
+<p>Se você rodou o notebook inteiro antes, deve ter visto o Exercício 7 com ✅ até agora. Não era acerto: a silver e a gold erravam <strong>do mesmo jeito</strong>, e os totais batiam. Corrigir a silver no exercício 6 expôs a gold.</p>
+<p>A gold recalcula o status de cada guia a partir dos eventos, com <code>max_by("status", "event_ts")</code>. É a mesma regra errada que você acabou de corrigir na silver: as guias que "reabriam" contam como em aberto na gold.</p>
+<p>Duas tabelas calculando a mesma coisa de jeitos diferentes acabam divergindo. A regra do status atual tem que morar num lugar só: a <code>silver_autorizacao_status</code>.</p>
+<p><strong>🛠 Corrigir</strong></p>
+<ol start="2">
+<li>Em <code>gold.py</code>, procure o <code># TODO (exercício 7)</code> e troque o bloco <code>por_autorizacao = (...)</code> inteiro por:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>    <span class="c1"># O status vem da silver_autorizacao_status, a fonte única do status atual.</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"silver_autorizacao_status"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="s2">"autorizacao_id"</span><span class="p">,</span> <span class="s2">"procedimento"</span><span class="p">,</span> <span class="s2">"prestador_id"</span><span class="p">,</span> <span class="s2">"status"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="c1"># Dos eventos, só os timestamps de cada status. min e max não mudam com eventos repetidos.</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">tempos</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"silver_autorizacao_eventos"</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">"autorizacao_id"</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>            <span class="n">F</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"solicitada"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"event_ts"</span><span class="p">)))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"solicitada_em"</span><span class="p">),</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>            <span class="n">F</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"aprovada"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"event_ts"</span><span class="p">)))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"aprovada_em"</span><span class="p">),</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="p">)</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">por_autorizacao</span> <span class="o">=</span> <span class="n">status</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempos</span><span class="p">,</span> <span class="s2">"autorizacao_id"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">)</span>
+</code></pre></div></li>
+</ol>
+<p>O <code>return</code> com o <code>groupBy("procedimento", "prestador_id")</code> continua igual.</p>
+<p><strong>▶️ Rodar</strong></p>
+<ol start="3">
+<li>Clique em <strong>Run pipeline</strong>, desta vez <strong>sem</strong> full refresh</li>
+</ol>
+<p>Uma materialized view é recalculada a cada update (por inteiro ou, quando dá, só o que mudou). Ela não guarda estado de stream como as streaming tables, então não precisa de full refresh.</p>
+<p><strong>✅ Conferir</strong></p>
+<ol start="4">
+<li>Volte ao <code>investigar.py</code> e rode as duas células do <strong>Exercício 7</strong> de novo</li>
+</ol>
+<details>
+<summary>👉 Resultado esperado:</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>✅ A gold bate com a silver: autorizações, aprovadas e negadas.
+</code></pre></div>
+</details>
+<h2 id="passo-17-o-gabarito">Passo 17: O gabarito</h2>
+<blockquote>
+<p>Checkpoint de validação</p>
+</blockquote>
+<p>O último bloco do <code>investigar.py</code> recalcula o status de cada guia direto dos arquivos que o pipeline já leu, com a mesma função que gerou os dados, e compara com a sua <code>silver_autorizacao_status</code>.</p>
+<ol>
+<li>No <code>investigar.py</code>, clique em <strong>Run all</strong></li>
+</ol>
+<details>
+<summary>👉 Resultado esperado:</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>status        gabarito    silver
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>aprovada           543       543
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>em_analise         157       157
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>negada             107       107
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>solicitada         142       142
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>✅ A sua silver bate 100% com o gabarito.
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Resumo:
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>  ✅ Exercício 1
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>  ✅ Exercício 2
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>  ✅ Exercício 3
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>  ✅ Exercício 4
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>  ✅ Exercício 5
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>  ✅ Exercício 6
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>  ✅ Exercício 7
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>  ✅ Gabarito
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>✅ Tudo certo: o pipeline entrega o status atual de cada guia, limpo e conferido.
+</code></pre></div>
+<p>Os números dependem de quantos lotes já chegaram.</p>
+</details>
+<p>Repare que o pipeline rodou verde em todas as etapas, inclusive quando os dados estavam errados. Expectations, quarentena e uma conferência como esta são o que separa "o pipeline rodou" de "o dado está certo".</p>
+<blockquote>
+<p>Travou num exercício? A pasta <code>solucao/pipeline/</code> tem o pipeline com tudo resolvido. Compare com o seu <code>src/pipeline/</code>.</p>
+</blockquote>
+<hr />
+<h2 id="desafio-historico-de-status-scd2">🎯 Desafio: histórico de status (SCD2)</h2>
+<p>Crie a <code>silver_autorizacao_historico</code>, com uma linha por mudança de status de cada autorização (<code>__START_AT</code> e <code>__END_AT</code> marcam a vigência).</p>
+<p>Dica: é o mesmo <code>AUTO CDC</code>, com <code>stored_as_scd_type=2</code>. Como é uma tabela nova, basta um <strong>Run pipeline</strong>, sem full refresh.</p>
+<details>
+<summary>👉 Solução</summary>
+<p>No fim de <code>src/pipeline/silver.py</code>, adicione:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">dp</span><span class="o">.</span><span class="n">create_streaming_table</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"silver_autorizacao_historico"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">comment</span><span class="o">=</span><span class="s2">"Histórico de status de cada autorização (SCD2)."</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">dp</span><span class="o">.</span><span class="n">create_auto_cdc_flow</span><span class="p">(</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">target</span><span class="o">=</span><span class="s2">"silver_autorizacao_historico"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">source</span><span class="o">=</span><span class="s2">"silver_autorizacao_eventos"</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"autorizacao_id"</span><span class="p">],</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">sequence_by</span><span class="o">=</span><span class="n">F</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="n">F</span><span class="o">.</span><span class="n">expr</span><span class="p">(</span><span class="s2">"CASE status WHEN 'solicitada' THEN 1 WHEN 'em_analise' THEN 2 ELSE 3 END"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"fase"</span><span class="p">),</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>        <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"event_ts"</span><span class="p">),</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="p">),</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    <span class="n">stored_as_scd_type</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>    <span class="n">track_history_column_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="p">)</span>
+</code></pre></div>
+<p>Para conferir:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">-- Visão histórica de uma guia</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">autorizacao_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">event_ts</span><span class="p">,</span><span class="w"> </span><span class="n">__START_AT</span><span class="p">,</span><span class="w"> </span><span class="n">__END_AT</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">academydb</span><span class="p">.</span><span class="o">&lt;</span><span class="n">aluno</span><span class="o">&gt;</span><span class="p">.</span><span class="n">silver_autorizacao_historico</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">autorizacao_id</span><span class="p">,</span><span class="w"> </span><span class="n">__START_AT</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1">-- Registros históricos x vigentes</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">historico</span><span class="p">,</span><span class="w"> </span><span class="n">count_if</span><span class="p">(</span><span class="n">__END_AT</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">vigente</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">FROM</span><span class="w"> </span><span class="n">academydb</span><span class="p">.</span><span class="o">&lt;</span><span class="n">aluno</span><span class="o">&gt;</span><span class="p">.</span><span class="n">silver_autorizacao_historico</span><span class="p">;</span>
+</code></pre></div>
+<p>O status atual de cada autorização é a linha com <code>__END_AT IS NULL</code>, então <code>vigente</code> é igual ao número de linhas da <code>silver_autorizacao_status</code>.</p>
+<p>Repare que <code>__START_AT</code> e <code>__END_AT</code> são structs <code>{fase, event_ts}</code>: a vigência tem o mesmo tipo do <code>sequence_by</code>.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../1.4%20-%20Schema%20e%20datas/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 1.4 - Schema e datas">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                1.4 - Schema e datas
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../1.6%20-%20Orquestra%C3%A7%C3%A3o/" class="md-footer__link md-footer__link--next" aria-label="Próximo: 1.6 - Orquestração">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                1.6 - Orquestração
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <a href="/Databricks-Master-Training-for-Developers/00%20-%20Setup%20and%20teardown/">00 - Setup and teardown</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.progress","navigation.top","navigation.footer","navigation.indexes","search.suggest","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"mais 1 nesta página","search.result.more.other":"# mais nesta página","search.result.none":"Nenhum documento encontrado","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+    
+  </body>
+</html>

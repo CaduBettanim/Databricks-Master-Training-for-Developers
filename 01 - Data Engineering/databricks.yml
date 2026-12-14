@@ -1,0 +1,29 @@
+# Bundle da trilha 01: o seu schema, o pipeline e o job, declarados em código.
+# Você faz um deploy só, no começo. Depois, tudo acontece no editor de pipelines.
+bundle:
+  name: vida_saude
+
+include:
+  - resources/*.yml
+
+variables:
+  aluno:
+    description: Seu nome de aluno (primeira letra do nome + sobrenome, por exemplo acarneiro). Vira o nome do seu schema.
+    default: troque_pelo_seu_nome # TODO (passo 5): troque pelo seu nome de aluno
+  catalog:
+    description: Catálogo do treinamento. Não mude.
+    default: academydb
+  eventos_path:
+    description: Pasta onde o gerador escreve os lotes de eventos. Não mude.
+    default: /Volumes/academydb/shared/raw/autorizacao_eventos
+
+targets:
+  # Um target só. Sem mode: development, de propósito: ele prefixaria o schema com dev_<usuario>_,
+  # e as trilhas seguintes leem de academydb.<aluno>.
+  treinamento:
+    default: true
+    presets:
+      # O pipeline lê o código direto da sua Git folder: você edita no editor e roda, sem novo deploy.
+      source_linked_deployment: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${var.aluno}

@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    autorizacoes_job:
+      name: autorizacoes_${var.aluno}
+      # Um run por vez: um run novo nunca disputa as tabelas com o anterior.
+      max_concurrent_runs: 1
+      # Run disparado com outro em andamento entra na fila em vez de ser descartado.
+      queue:
+        enabled: true
+      # A cada 10 min, 2 min depois de cada lote do gerador. Nasce pausado: enquanto você faz os
+      # exercícios, você roda o pipeline à mão. No fim da trilha, você liga o schedule (passo 18).
+      schedule:
+        quartz_cron_expression: 0 2/10 * * * ?
+        timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
+      tasks:
+        - task_key: pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.autorizacoes.id}
