@@ -6,7 +6,11 @@ nav:
   - 01 - Data Engineering:
       - "01 - Data Engineering/README.md"
       - "01 - Data Engineering/1.1 - Deploy do bundle.md"
-      - "01 - Data Engineering/1.2 - Job e pipeline.md"
+      - "01 - Data Engineering/1.2 - O pipeline e a lupa.md"
+      - "01 - Data Engineering/1.3 - Duplicatas e qualidade.md"
+      - "01 - Data Engineering/1.4 - Schema e datas.md"
+      - "01 - Data Engineering/1.5 - Regras de negócio e gold.md"
+      - "01 - Data Engineering/1.6 - Orquestração.md"
   - 02 - Business Intelligence: "02 - Business Intelligence/README.md"
   - 03 - Data Governance: "03 - Data Governance/README.md"
   - 04 - Machine Learning: "04 - Machine Learning/README.md"

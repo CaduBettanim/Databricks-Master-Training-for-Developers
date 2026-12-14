@@ -7,10 +7,12 @@ resources:
       # Run disparado com outro em andamento entra na fila em vez de ser descartado.
       queue:
         enabled: true
-      # A cada 10 min, 2 min depois de cada lote do gerador. Em dev, o mode: development pausa o schedule.
+      # A cada 10 min, 2 min depois de cada lote do gerador. Nasce pausado: enquanto você faz os
+      # exercícios, você roda o pipeline à mão. No fim da trilha, você liga o schedule (passo 18).
       schedule:
         quartz_cron_expression: 0 2/10 * * * ?
         timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
       tasks:
         - task_key: pipeline
           pipeline_task:

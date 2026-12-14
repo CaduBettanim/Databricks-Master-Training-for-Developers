@@ -14,6 +14,8 @@ def bronze_autorizacao_eventos():
     return (
         spark.readStream.format("cloudFiles")
         .option("cloudFiles.format", "json")
+        # TODO (exercício 3): o que não couber neste schema some sem aviso.
+        # TODO (exercício 4): event_ts como TIMESTAMP só entende um formato de data.
         .schema(
             "event_id STRING, autorizacao_id STRING, beneficiario_id STRING, prestador_id STRING, "
             "procedimento STRING, status STRING, event_ts TIMESTAMP"

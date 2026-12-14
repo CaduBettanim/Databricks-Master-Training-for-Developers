@@ -1,6 +1,6 @@
 # ADR-0003: Agente por aluno em Model Serving
 
-Status: **substituída** (2026-10-15). Um spike mostrou que `agents.deploy` não autentica no Lakebase Autoscaling, e o usuário decidiu mover o agente para Databricks Apps. Substituída pela ADR-0006 (Agent Runtime via `agentbricks`).
+Status: fora de escopo (2026-12-14). O agente saiu da trilha 01; fica como referência para a trilha 05 - Generative AI.
 
 ## Contexto
 O app (módulo 6) precisa chamar o agente do aluno, e o agente usa memória no Lakebase. As alternativas eram um endpoint compartilhado ou o app chamar a Genie direto.

@@ -1,5 +1,5 @@
-# Bundle do workshop: tudo o que você sobe no Databricks, declarado em código.
-# Ele cresce ao longo do dia: o módulo 1 traz o schema, o pipeline e o job.
+# Bundle da trilha 01: o seu schema, o pipeline e o job, declarados em código.
+# Você faz um deploy só, no começo. Depois, tudo acontece no editor de pipelines.
 bundle:
   name: vida_saude
 
@@ -11,20 +11,19 @@ variables:
     description: Seu nome de aluno (primeira letra do nome + sobrenome, por exemplo acarneiro). Vira o nome do seu schema.
     default: troque_pelo_seu_nome # TODO (passo 5): troque pelo seu nome de aluno
   catalog:
-    description: Catálogo do workshop. Não mude.
+    description: Catálogo do treinamento. Não mude.
     default: academydb
   eventos_path:
     description: Pasta onde o gerador escreve os lotes de eventos. Não mude.
     default: /Volumes/academydb/shared/raw/autorizacao_eventos
 
 targets:
-  # dev: prefixa o schema com dev_<usuario>_, os jobs e pipelines com [dev <usuario>] e pausa os schedules.
-  dev:
-    mode: development
+  # Um target só. Sem mode: development, de propósito: ele prefixaria o schema com dev_<usuario>_,
+  # e as trilhas seguintes leem de academydb.<aluno>.
+  treinamento:
     default: true
-
-  # prod: nomes sem prefixo e schedules ligados.
-  prod:
-    mode: production
+    presets:
+      # O pipeline lê o código direto da sua Git folder: você edita no editor e roda, sem novo deploy.
+      source_linked_deployment: true
     workspace:
-      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${var.aluno}

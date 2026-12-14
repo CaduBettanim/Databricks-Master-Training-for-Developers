@@ -11,7 +11,7 @@ Ao longo do treinamento, vamos construir os dados que respondem a essas pergunta
 | Trilha | Conteúdo |
 |---|---|
 | **[00 - Setup and teardown](00%20-%20Setup%20and%20teardown/README.md)** | Só do líder. Antes do treinamento, prepara o ambiente compartilhado. Depois, o teardown. |
-| **[01 - Data Engineering](01%20-%20Data%20Engineering/README.md)** | Um bundle cria o seu schema, o pipeline e o job. Daí em diante, você desenvolve no editor de pipelines: Auto Loader, expectations, `AUTO CDC`, materialized view e sink. |
+| **[01 - Data Engineering](01%20-%20Data%20Engineering/README.md)** | Um bundle cria o seu schema, o pipeline e o job. Depois, 7 exercícios no ciclo ver → corrigir → rodar → conferir, no editor de pipelines: `AUTO CDC`, expectations e quarentena, `_rescued_data`, conversão de tipos, `sequence_by` e materialized view. No fim, o status bate 100% com o gabarito. |
 | **[02 - Business Intelligence](02%20-%20Business%20Intelligence/README.md)** | 🚧 Em construção. |
 | **[03 - Data Governance](03%20-%20Data%20Governance/README.md)** | 🚧 Em construção. |
 | **[04 - Machine Learning](04%20-%20Machine%20Learning/README.md)** | 🚧 Em construção. |

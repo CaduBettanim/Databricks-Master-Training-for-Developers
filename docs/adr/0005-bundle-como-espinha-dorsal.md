@@ -1,6 +1,6 @@
 # ADR-0005: Bundle como espinha dorsal, via UI de bundles
 
-Status: aceito (2026-10-15), revisto em 2026-10-16
+Status: substituído pelo ADR-0007 (2026-12-14)
 
 ## Contexto
 O doc pede versionar e fazer deploy do pipeline inteiro como código. Os alunos não têm CLI local, e CI para 50 pessoas é inviável.

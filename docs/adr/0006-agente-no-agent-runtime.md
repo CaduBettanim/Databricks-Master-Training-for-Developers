@@ -1,6 +1,6 @@
 # ADR-0006: Agente por aluno no Agent Runtime, com deploy pelo web terminal
 
-Status: aceito (2026-10-16), revisto no mesmo dia. Substitui a ADR-0003.
+Status: fora de escopo (2026-12-14). O agente saiu da trilha 01; fica como referência para a trilha 05 - Generative AI.
 
 ## Contexto
 A ADR-0003 (agente em Model Serving) caiu num spike: `agents.deploy` não autentica no Lakebase Autoscaling. Um app FastAPI próprio em Databricks Apps funcionou, mas a documentação trata o Model Serving como legado e aponta o Agent Runtime (Databricks Apps + `agentbricks`) como o caminho principal. O usuário decidiu seguir o caminho oficial.

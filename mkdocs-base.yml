@@ -28,6 +28,7 @@ exclude_docs: |
   CLAUDE.md
   CONTEXT.md
   /docs/
+  /tests/
   __pycache__/
   /site/
 
