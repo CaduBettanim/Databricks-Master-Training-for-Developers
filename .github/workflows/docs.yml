@@ -1,0 +1,29 @@
+name: Publicar documentação
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install -r requirements-docs.txt
+      # Site principal na raiz e versão do cliente em /compared/ (ADR-0004).
+      # Nessa ordem: o build principal limpa o site/ inteiro.
+      - run: zensical build --strict
+      - run: zensical build --strict -f mkdocs-cliente.yml
+      # A versão do cliente não tem Início: a raiz de /compared/ vai para o módulo 01.
+      - run: echo '<meta http-equiv="refresh" content="0; url=01%20-%20Pipeline%20e%20bundle/">' > site/compared/index.html
+      # Publica o site/ (as duas versões) no branch gh-pages.
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ghp-import --no-jekyll --push --force --message "Publicar documentação ($GITHUB_SHA)" site
